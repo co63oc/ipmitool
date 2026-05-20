@@ -640,10 +640,11 @@ if test "x$xenable_ipmishell" = "xyes"; then
 		[AC_SEARCH_LIBS([readline], [readline edit], [have_readline=yes])]
 	)
 	if test "x$have_readline" != "xyes"; then
-		AC_MSG_ERROR([** Unable to find readline required by ipmishell.])
+		AC_MSG_WARN([** Unable to find readline, ipmishell will be disabled.])
 		xenable_ipmishell=no
+	else
+		AC_DEFINE(HAVE_READLINE, [1], [Define to 1 if readline present.])
 	fi
-	AC_DEFINE(HAVE_READLINE, [1], [Define to 1 if readline present.])
 fi
 
 dnl Enable -Wall -Werror
